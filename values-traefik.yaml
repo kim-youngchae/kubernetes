@@ -1,0 +1,25 @@
+deployment:
+  podSecurityContext:
+    runAsUser: 0
+
+ports:
+  web:
+    port: 8000
+    expose:
+      default: true
+    exposedPort: 80
+
+  websecure:
+    port: 8443
+    expose:
+      default: true
+    exposedPort: 443
+
+service:
+  type: LoadBalancer
+  spec:
+    loadBalancerIP: 192.168.243.101
+
+providers:
+  kubernetesIngress:
+    enabled: true

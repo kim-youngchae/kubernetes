@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: faceapp-ingress
+  namespace: default
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+spec:
+  ingressClassName: traefik 
+  tls:
+    - hosts:
+        - "mkiscore.co.kr"
+      secretName: faceapp-tls
+  rules:
+    - host: "mkiscore.co.kr"
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: faceapp
+                port:
+                  number: 5000
